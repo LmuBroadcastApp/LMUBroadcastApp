@@ -1,7 +1,47 @@
 # Changelog
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.9.0] - 05/10/2026
+## [1.10.0] - 09/12/2026
+### Added
+* Application:
+    * AI Driver Coach analyzes a completed lap and generates a natural-language coaching report using an LLM
+    * Docking panels - windows be dragged and snapped into a layout — split panes, tab bars, resizable dock nodes — rather than floating freely
+    * Add telemetry comparator panel
+    * Store the telemetry into a database (sqlite3)
+        * Store all laps or only the best lap
+    * Stream live chat
+        * YouTube: requires a channel handle and a Data API v3 key
+        * Twitch: requires twith channel name
+    * Add a publicity text setting in `Custom overlay` -> `Settings`
+        * Shown at the bottom of the starting grid and the fullscreen live classification overlays
+        * Defaults to `LMU Broadcast App — Live timing, telemetry and race coverage`
+    * Add an `Expand focus class` setting in `Custom overlay` -> `Settings` -> `Tower Mode`
+        * Shows every vehicle in the focused vehicle class while the other classes show only their first 3 vehicles
+* Overlay:
+    * Streaming chat panel merges Twitch and YouTube messages into a single feed
+    * Starting grid and live classification show the configured publicity text as a bottom banner
+    * Tower standings can expand the focused vehicle class while the other classes show only their first 3 vehicles
+
+### Changed
+* Application:
+    * Merge the HTTP and WebSocket servers into a single server listening on one port (`6432` by default)
+    * Revert the track map resize from a scale factor to width/height
+    * Match the broadcast overlay color defaults to the mock palette
+        * Less transparent standings, driver and weather surfaces, opaque gain/lost colors and the mock sector-inactive color
+* Overlay:
+    * Overlay pages connect to the WebSocket on the same host and port they were loaded from
+    * Restyle the standings tower, session header, weather panel and focused driver card
+        * Class-coloured headers and top edges, a camera marker for the focused car, a compact session header and a unified weather card
+        * Remove the standings gap pill and the session-name chip
+    * Restyle the starting grid and live classification with class-coloured labels, header washes and matching leader treatment
+    * Raise the shared overlay surface opacity, borders, dividers and scrims to match the app's default palette
+    * Add Chevrolet logo
+
+### Fixed
+* Application:
+    * Lap times are no longer lost when the driver list is refreshed late, such as after a new car, rejoin, driver swap or rename
+
+## [1.9.0] - 05/11/2026
 ### Added
 * Application:
     * Added a `Focus panel` selector in `Custom overlay` -> `Settings`, choosing whether the focused driver area shows the driver info, the telemetry (it replaces the `Driver telemetry` checkbox)

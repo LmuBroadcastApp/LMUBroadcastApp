@@ -29,7 +29,7 @@ Below is a description of the different panels within the application:
 - **Fullscreen overlays** — a paged starting grid from the qualifying order and a class-grouped live classification take over the whole window while active.
 - **Notifications** — race winner, fastest lap, penalties, track limits, incidents and possible best lap, with configurable position and contact-point severity.
 - **Customisation** — dark/light mode, Default/LBA/Adobe Spectrum themes, five presets, live key capture and an adjustable overlay animation speed.
-- **Local servers** — the app serves the overlay on HTTP `6432` and pushes live data on WebSocket `6433`; both ports and the game endpoint are configurable.
+- **Local server** — the app serves the overlay pages and pushes live data over WebSocket on a single port (`6432` by default); the port and the game endpoint are configurable.
 - **Bring your own overlay** — point the Assets directory at a folder of overlay files to replace the built-in pages, no rebuild required.
 
 ---
@@ -70,8 +70,8 @@ The overlay pages can be previewed in any browser while the app is running:
 
 ```text
 http://localhost:6432/broadcasting/index.html
-http://localhost:6432/driving/index.html
 http://localhost:6432/livetiming/index.html
+http://localhost:6432/driving/index.html
 ```
 
 ---
@@ -88,6 +88,7 @@ Have a bug report, feature request, or idea? <br/>
 * 🚗 [Vehicle Overview & Telemetry](wiki/vehicle-telemetry.md)
 * 📨 [Notifications](wiki/notifications.md)
 * 🪟 [Overlays](wiki/overlays.md)
+* [Streaming Chat](wiki/streaming.md)
 * 🔣 [Keybindings](wiki/bindings.md)
 * 🎦 [AutoCam](wiki/autocam.md)
 
@@ -96,11 +97,14 @@ Have a bug report, feature request, or idea? <br/>
 ### 🖼️ Screenshots
 <table>
      <tr>
-        <td colspan=2><img alt="telemetry_tab" src="docs/assets/broadcast/telemetry-tab.jpg"/></td>
+        <td colspan=2><img alt="overlay_over_game_window" src="docs/assets/broadcast/game-overlay.jpg"/></td>
     </tr>
     <tr>
-        <td><img alt="overlay_over_game_window" src="docs/assets/broadcast/game-overlay.jpg"/></td>
-        <td><img alt="web_livetiming" src="docs/assets/broadcast/web-livetiming.jpg"/></td>
+        <td><img alt="telemetry_comparator" src="docs/assets/broadcast/telemetry-comparator.jpg"/></td>
+        <td><img alt="telemetry_tab" src="docs/assets/broadcast/telemetry-tab.jpg"/></td>
+    </tr>
+    <tr>
+        <td colspan=2><img alt="web_livetiming" src="docs/assets/broadcast/web-livetiming.jpg"/></td>
     </tr>
     <tr>
         <td><img alt="vehicle_overview" src="docs/assets/broadcast/vehicle-overview.jpg"/></td>

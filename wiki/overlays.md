@@ -34,12 +34,11 @@ Together they give the program a complete picture of the race.
 
 ### 2. The program organizes the information
 
-LMUBroadcastApp arranges the data into a clean format and runs two small local servers:
+LMUBroadcastApp arranges the data into a clean format and runs a single small local server:
 
 | Server | Default port | What it does |
 |--------|--------------|--------------|
-| **Web server** (HTTP) | `6432` | Delivers the overlay pages (HTML, CSS, JS, images) |
-| **WebSocket server** | `6433` | Pushes live race data and overlay settings to the pages |
+| **Web + WebSocket server** | `6432` | Delivers the overlay pages (HTML, CSS, JS, images) and pushes live race data and overlay settings to them |
 
 The game's own REST endpoint is usually on port `6397`.
 
@@ -51,7 +50,7 @@ The overlay is a transparent, always-on-top window attached to the game window. 
 
 - They look smooth and animated because they are HTML, CSS and JavaScript.
 - When the game window is moved or resized, the overlay follows it.
-- The page stays connected to the WebSocket server and updates live without reloading.
+- The page stays connected to the server's WebSocket and updates live without reloading.
 
 ---
 
@@ -92,6 +91,7 @@ The starting grid and live classification are **exclusive**: while either is vis
 | **Damage** | Aero, body, suspension and brake damage with severity colours |
 | **Weather** | Forecast, grip, rain, temperature and wind |
 | **Track map** | Circuit with the player's position and warning zones |
+| **Streaming chat** | Twitch and YouTube live chat merged into one feed |
 
 The driving page is hidden automatically while the game is not in real time.
 
@@ -155,8 +155,9 @@ Controls the driving page panels independently:
 - Weather forecast
 - Track map
 - Damage
+- Streaming chat
 
-Each panel has an enable toggle, a position and a scale.
+Each panel has an enable toggle, a position and a scale. Streaming chat also has width, height, font size and transparency controls. See [Streaming Chat](streaming.md) for Twitch and YouTube setup.
 
 Changes are pushed to the open overlay immediately — no restart or reload is needed.
 
@@ -227,7 +228,7 @@ http://localhost:6432/livetiming/index.html
 
 4. Set the browser source size to match your canvas (for example `1920 × 1080`).
 
-If OBS runs on a different computer, make ports `6432` (HTTP) and `6433` (WebSocket) reachable on the machine running the app, and use that machine's address in the URLs above. The pages connect to the WebSocket server on the same host they were loaded from. Ports can be changed in **Settings → Servers**; when they are, use the matching URLs and update the driving page with `?port=<websocket-port>` if needed.
+If OBS runs on a different computer, make port `6432` reachable on the machine running the app, and use that machine's address in the URLs above. The pages connect to the WebSocket on the same host and port they were loaded from. The port can be changed in **Settings → Servers**; when it is, use the matching URLs (the driving page accepts a `?port=` override if needed).
 
 ---
 
@@ -257,14 +258,14 @@ The most common causes, in order:
 
 1. The license is missing, invalid or expired.
 2. The game is not running (the overlay window attaches to the game window).
-3. One of the server ports (`6432`/`6433`) is already used by another program.
+3. The server port (`6432`) is already used by another program.
 4. The Assets directory points to a broken or incomplete folder — clear the field and try the built-in overlay.
 
 **How do I go back to the built-in overlay?**
 Clear the **Assets directory** field in **File → Settings → Servers**.
 
 **I changed a colour, but the overlay did not change.**
-Make sure the overlay window is open and connected. Style changes are pushed over the WebSocket server, so the overlay must be running. If you are editing files in an Assets directory, refresh the overlay page.
+Make sure the overlay window is open and connected. Style changes are pushed over the server's WebSocket, so the overlay must be running. If you are editing files in an Assets directory, refresh the overlay page.
 
 **Where are my overlay settings stored?**
 In `config/config.json` next to the executable. You never need to edit it manually — use the app's overlay windows.
@@ -272,5 +273,5 @@ In `config/config.json` next to the executable. You never need to edit it manual
 **Can I show the overlay on a second screen or share livetiming?**
 Yes. Open the livetiming URL in a browser on another machine and allow the ports through the firewall, or forward them on your router. The app can also open a UPnP port for livetiming sharing. Remember to share your public IP or point a DNS entry at it.
 
-**What are ports `6432` and `6433`?**
-`6432` serves the overlay pages over HTTP. `6433` pushes live data over WebSocket. Both are configurable in **Settings → Servers**.
+**What is port `6432`?**
+`6432` serves the overlay pages over HTTP and carries the live data over WebSocket on the same port. It is configurable in **Settings → Servers**.
